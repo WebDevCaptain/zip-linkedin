@@ -14,5 +14,9 @@ All notable changes to this project will be documented in this file.
 - Rules: Added deferral protocol note for Playwright testing when user defers installation.
 ### Implemented
 - Pointer/touch drawing interactions (begin at 1, orthogonal moves). Further validations pending.
+ - Sequential-number enforcement, wall collision blocking
+ - Undo/Clear controls and drag-back erase
+ - Hint (erase to mistake; next step), completion banner, timer + best-time persistence
+ - Responsive grid and keyboard controls; initial E2E tests (pending browser install)
 
 

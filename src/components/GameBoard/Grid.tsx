@@ -15,7 +15,6 @@ function getWallKey(row: number, col: number, direction: WallDirection): string 
 
 export default function Grid({ puzzle, path = [], onCellPointerDown, onCellPointerEnter }: GridProps): React.ReactElement {
   const { rows, cols } = puzzle.gridSize
-  const cellSize = 56
 
   const wallSet = new Set(puzzle.walls.map(w => getWallKey(w.row, w.col, w.direction)))
   const visitedSet = new Set(path.map(p => `${p.row}-${p.col}`))
@@ -24,16 +23,18 @@ export default function Grid({ puzzle, path = [], onCellPointerDown, onCellPoint
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: `repeat(${cols}, ${cellSize}px)`,
-        gridTemplateRows: `repeat(${rows}, ${cellSize}px)`,
+        gridTemplateColumns: `repeat(${cols}, 1fr)`,
         gap: 0,
         border: '2px solid #222',
-        width: cols * cellSize,
+        width: 'min(92vmin, 640px)',
+        maxWidth: '100%',
         userSelect: 'none',
         touchAction: 'none',
       }}
       aria-label={`Grid ${rows} by ${cols}`}
       role="grid"
+      tabIndex={0}
+      data-testid="game-grid"
     >
       {Array.from({ length: rows * cols }).map((_, index) => {
         const row = Math.floor(index / cols)
@@ -50,8 +51,8 @@ export default function Grid({ puzzle, path = [], onCellPointerDown, onCellPoint
           <div
             key={`${row}-${col}`}
             style={{
-              width: cellSize,
-              height: cellSize,
+              width: '100%',
+              aspectRatio: '1 / 1',
               boxSizing: 'border-box',
               borderRight: hasRightWall ? '4px solid #000' : '1px solid #ccc',
               borderBottom: hasBottomWall ? '4px solid #000' : '1px solid #ccc',
@@ -66,6 +67,9 @@ export default function Grid({ puzzle, path = [], onCellPointerDown, onCellPoint
             }}
             role="gridcell"
             aria-label={`r${row + 1} c${col + 1}${numbered ? ` number ${numbered.number}` : ''}`}
+            aria-selected={isVisited}
+            data-row={row}
+            data-col={col}
             onPointerDown={onCellPointerDown ? () => onCellPointerDown(row, col) : undefined}
             onPointerEnter={onCellPointerEnter ? () => onCellPointerEnter(row, col) : undefined}
           >

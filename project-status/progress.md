@@ -15,5 +15,9 @@ This file tracks notable progress updates for the Zip game MVP.
 - Completed TODO: Implement pointer/touch path drawing interactions (start-on-1; orthogonal moves only). Further validation (no-revisit, walls) pending.
 - Updated rule: Added temporary deferral protocol to automation rule for tests.
 - Completed TODO: Enforce adjacency and prevent revisiting cells (no diagonal, no re-entry). Testing pending until Playwright install.
+- Implemented sequential-number enforcement, wall blocking, Undo/Clear, drag-back erase.
+- Added Hint, completion banner, timer, and best-time persistence.
+- Accessibility pass: responsive grid, focusable grid, keyboard arrows support.
+- Wrote E2E tests for keyboard start and wall blocking (will run after Playwright install).
 
 

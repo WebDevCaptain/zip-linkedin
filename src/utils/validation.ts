@@ -1,0 +1,92 @@
+import type { PuzzleData } from '../types/puzzle'
+import type { CellPosition } from '../hooks/useGameState'
+
+export function isOrthogonalNeighbor(a: CellPosition, b: CellPosition): boolean {
+  const dRow = Math.abs(a.row - b.row)
+  const dCol = Math.abs(a.col - b.col)
+  return (dRow === 1 && dCol === 0) || (dRow === 0 && dCol === 1)
+}
+
+export function hasWallBetween(puzzle: PuzzleData, a: CellPosition, b: CellPosition): boolean {
+  const moveRow = b.row - a.row
+  const moveCol = b.col - a.col
+  if (moveRow === -1 && moveCol === 0) {
+    // moving up into b: check top wall on b
+    return puzzle.walls.some(w => w.row === b.row && w.col === b.col && w.direction === 'top')
+  }
+  if (moveRow === 1 && moveCol === 0) {
+    // moving down from a: check bottom wall on a
+    return puzzle.walls.some(w => w.row === a.row && w.col === a.col && w.direction === 'bottom')
+  }
+  if (moveCol === -1 && moveRow === 0) {
+    // moving left into b: check left wall on b
+    return puzzle.walls.some(w => w.row === b.row && w.col === b.col && w.direction === 'left')
+  }
+  if (moveCol === 1 && moveRow === 0) {
+    // moving right from a: check right wall on a
+    return puzzle.walls.some(w => w.row === a.row && w.col === a.col && w.direction === 'right')
+  }
+  return false
+}
+
+export function maxVisitedNumber(path: CellPosition[], positionToNumber: Map<string, number>): number {
+  let max = 0
+  for (const pos of path) {
+    const num = positionToNumber.get(`${pos.row}-${pos.col}`)
+    if (num !== undefined && num > max) max = num
+  }
+  return max
+}
+
+export function isMoveValid(
+  puzzle: PuzzleData,
+  pathBefore: CellPosition[],
+  next: CellPosition,
+  positionToNumber: Map<string, number>,
+): boolean {
+  if (pathBefore.length === 0) return true
+  const last = pathBefore[pathBefore.length - 1]
+  if (!isOrthogonalNeighbor(last, next)) return false
+  // no revisit
+  if (pathBefore.some(p => p.row === next.row && p.col === next.col)) return false
+  // walls
+  if (hasWallBetween(puzzle, last, next)) return false
+  // sequential numbers
+  const enteringNum = positionToNumber.get(`${next.row}-${next.col}`)
+  if (enteringNum !== undefined) {
+    const currentMax = maxVisitedNumber(pathBefore, positionToNumber)
+    if (enteringNum !== currentMax + 1) return false
+  }
+  return true
+}
+
+export function findFirstInvalidIndex(
+  puzzle: PuzzleData,
+  path: CellPosition[],
+  positionToNumber: Map<string, number>,
+): number {
+  const seen = new Set<string>()
+  let currentMax = 0
+  for (let i = 0; i < path.length; i++) {
+    const p = path[i]
+    const key = `${p.row}-${p.col}`
+    // revisit
+    if (seen.has(key)) return i
+    seen.add(key)
+    // sequential numbers
+    const num = positionToNumber.get(key)
+    if (num !== undefined) {
+      if (num !== currentMax + 1) return i
+      currentMax = num
+    }
+    // adjacency and walls check for move i-1 -> i
+    if (i > 0) {
+      const prev = path[i - 1]
+      if (!isOrthogonalNeighbor(prev, p)) return i
+      if (hasWallBetween(puzzle, prev, p)) return i
+    }
+  }
+  return -1
+}
+
+

@@ -25,11 +25,20 @@ export function useGameState(puzzle: PuzzleData) {
     return map
   }, [puzzle])
 
+  const positionToNumber = useMemo(() => {
+    const map = new Map<string, number>()
+    for (const n of puzzle.numberedCells) {
+      map.set(`${n.row}-${n.col}`, n.number)
+    }
+    return map
+  }, [puzzle])
+
   return {
     path,
     isDrawing,
     startCell,
     numberedByNumber,
+    positionToNumber,
     setPath,
     setIsDrawing,
     setStartCell,
