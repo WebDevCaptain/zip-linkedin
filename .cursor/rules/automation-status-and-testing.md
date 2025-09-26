@@ -11,6 +11,8 @@ type: Always
 
 ## Testing Requirement (Spec-Driven)
 - For features covered by `docs/game-specification.md`, implement or update Playwright tests to verify behavior.
+- Use Chromium browser only: `npm run test:e2e -- --project=chromium`
+- Chromium is already installed and configured
 - Do not mark a TODO as completed until relevant Playwright tests exist and pass locally.
 
 ### Temporary Deferral Protocol

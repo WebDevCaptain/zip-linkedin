@@ -23,7 +23,7 @@ export function useTimer(running: boolean) {
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
     }
-  }, [running])
+  }, [running, elapsedMs])
 
   return { elapsedMs, reset: () => setElapsedMs(0) } as const
 }

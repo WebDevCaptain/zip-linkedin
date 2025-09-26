@@ -3,7 +3,7 @@ import type { PuzzleData } from '../../types/puzzle'
 import Grid from './Grid'
 import { useGameState } from '../../hooks/useGameState'
 import Controls from '../Controls'
-import { findFirstInvalidIndex, isMoveValid, maxVisitedNumber } from '../../utils/validation'
+import { findFirstInvalidIndex, isMoveValid } from '../../utils/validation'
 import { formatMs, useTimer } from '../../hooks/useTimer'
 import { isComplete } from '../../utils/completion'
 import { getBestTime, saveBestTime } from '../../utils/storage'
@@ -50,7 +50,7 @@ export default function GameBoard({ puzzle }: GameBoardProps): React.ReactElemen
     // Centralized move validation
     if (!isMoveValid(puzzle, game.path, { row, col }, game.positionToNumber)) return
     game.setPath(prev => [...prev, { row, col }])
-  }, [game])
+  }, [game, puzzle])
 
   const handlePointerUp = useCallback(() => {
     game.setIsDrawing(false)
