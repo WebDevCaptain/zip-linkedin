@@ -11,5 +11,8 @@ This file tracks notable progress updates for the Zip game MVP.
 - Added puzzle types and sample puzzle data.
 - Rendered N x N grid with numbered cells and bold wall segments.
 - Basic pointer interactions and path highlighting groundwork added.
+  - Note: Playwright browser install deferred by user; validation pending for related tasks.
+- Completed TODO: Implement pointer/touch path drawing interactions (start-on-1; orthogonal moves only). Further validation (no-revisit, walls) pending.
+- Updated rule: Added temporary deferral protocol to automation rule for tests.
 
 

@@ -10,5 +10,9 @@ All notable changes to this project will be documented in this file.
 - Vite + React + TypeScript scaffold with routing.
 - Puzzle types and sample puzzle data.
 - Grid rendering with numbered cells and wall segments.
+### Changed
+- Rules: Added deferral protocol note for Playwright testing when user defers installation.
+### Implemented
+- Pointer/touch drawing interactions (begin at 1, orthogonal moves). Further validations pending.
 
 

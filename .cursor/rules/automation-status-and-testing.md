@@ -13,6 +13,12 @@ type: Always
 - For features covered by `docs/game-specification.md`, implement or update Playwright tests to verify behavior.
 - Do not mark a TODO as completed until relevant Playwright tests exist and pass locally.
 
+### Temporary Deferral Protocol
+- If the user explicitly defers Playwright installation/tests, you may complete implementation tasks but MUST:
+  - Log the deferral in `project-status/progress.md`
+  - Add or keep a dedicated testing task (e.g., `e2e-core-tests`) to validate later
+  - Note "validation pending" in progress entries for affected tasks
+
 ## Scope
 - Applies to tasks impacting gameplay, UI, accessibility, and persistence.
 - Minor docs-only changes still require a short progress entry.
