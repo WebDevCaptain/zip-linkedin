@@ -19,5 +19,6 @@ All notable changes to this project will be documented in this file.
  - Hint (erase to mistake; next step), completion banner, timer + best-time persistence
  - Responsive grid and keyboard controls; initial E2E tests (pending browser install)
  - README with dev/build/test instructions
+ - Vercel configuration for SPA routing and static build
 
 
