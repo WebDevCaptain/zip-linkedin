@@ -24,6 +24,9 @@ export default function GameBoard({ puzzle }: GameBoardProps): React.ReactElemen
     const last = game.path[game.path.length - 1]
     if (!last) return
     if (last.row === row && last.col === col) return
+    // Prevent revisiting cells for now (backtracking to erase will be implemented later)
+    const visited = new Set(game.path.map(p => `${p.row}-${p.col}`))
+    if (visited.has(`${row}-${col}`)) return
     const dRow = Math.abs(last.row - row)
     const dCol = Math.abs(last.col - col)
     // Only allow orthogonal single-step moves

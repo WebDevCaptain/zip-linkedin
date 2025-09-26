@@ -14,5 +14,6 @@ This file tracks notable progress updates for the Zip game MVP.
   - Note: Playwright browser install deferred by user; validation pending for related tasks.
 - Completed TODO: Implement pointer/touch path drawing interactions (start-on-1; orthogonal moves only). Further validation (no-revisit, walls) pending.
 - Updated rule: Added temporary deferral protocol to automation rule for tests.
+- Completed TODO: Enforce adjacency and prevent revisiting cells (no diagonal, no re-entry). Testing pending until Playwright install.
 
 
