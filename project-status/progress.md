@@ -19,5 +19,6 @@ This file tracks notable progress updates for the Zip game MVP.
 - Added Hint, completion banner, timer, and best-time persistence.
 - Accessibility pass: responsive grid, focusable grid, keyboard arrows support.
 - Wrote E2E tests for keyboard start and wall blocking (will run after Playwright install).
+- Added README with run/build/test instructions.
 
 
