@@ -1,0 +1,15 @@
+# Project Progress
+
+This file tracks notable progress updates for the Zip game MVP.
+
+## 2025-09-26
+- Initialized progress tracking. Created `project-status/progress.md` and `project-status/changelog.md`.
+- Drafted MVP TODO list to guide step-by-step implementation.
+- Added Cursor rule `automation-status-and-testing.md` to enforce progress/changelog updates and spec-driven Playwright testing.
+- Set up project scaffold: Vite + React + TypeScript; verified production build.
+- Implemented app shell with routing (`/`, `/play`).
+- Added puzzle types and sample puzzle data.
+- Rendered N x N grid with numbered cells and bold wall segments.
+- Basic pointer interactions and path highlighting groundwork added.
+
+
