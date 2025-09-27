@@ -14,8 +14,10 @@ interface GameBoardProps {
 
 export default function GameBoard({ puzzle }: GameBoardProps): React.ReactElement {
   const game = useGameState(puzzle)
-  const timer = useTimer(game.path.length > 0)
+  const isGameComplete = isComplete(puzzle, game.path)
+  const timer = useTimer(game.path.length > 0 && !isGameComplete)
   const bestTime = getBestTime(puzzle.id)
+  const [hintCooldown, setHintCooldown] = React.useState(false)
 
   // Clear hints when user interacts
   const clearHints = useCallback(() => {
@@ -101,16 +103,11 @@ export default function GameBoard({ puzzle }: GameBoardProps): React.ReactElemen
   }, [game, puzzle])
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen px-4 py-8">
-      {/* Timer and Puzzle Label */}
-      <div className="flex items-center gap-4 mb-6">
-        <div className="flex items-center gap-2 text-lg font-semibold text-gray-800">
-          <span>⏱</span>
-          <span>{formatMs(timer.elapsedMs)}</span>
-        </div>
-        <div className="bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
-          <span className="text-gray-700 font-medium">Bonus Puzzle</span>
-        </div>
+    <div className="flex flex-col items-center justify-center min-h-screen px-2 sm:px-4 py-2 sm:py-4">
+      {/* Timer */}
+      <div className="flex items-center gap-2 text-lg sm:text-xl font-semibold text-gray-800 mb-2 sm:mb-3">
+        <span>⏱</span>
+        <span>{formatMs(timer.elapsedMs)}</span>
       </div>
 
       {/* Game Grid */}
@@ -118,7 +115,7 @@ export default function GameBoard({ puzzle }: GameBoardProps): React.ReactElemen
         onPointerUp={handlePointerUp}
         onMouseLeave={handlePointerUp}
         onKeyDown={handleKeyDown}
-        className="mb-6"
+        className="mb-2 sm:mb-3"
       >
         <Grid
           puzzle={puzzle}
@@ -144,6 +141,12 @@ export default function GameBoard({ puzzle }: GameBoardProps): React.ReactElemen
           game.setStartCell(undefined)
         }}
         onHint={() => {
+          if (hintCooldown) return
+
+          // Start cooldown
+          setHintCooldown(true)
+          window.setTimeout(() => setHintCooldown(false), 2000) // 2 second cooldown
+
           // Clear any existing hint first
           game.setHintCell(undefined)
           game.setHintDirection(undefined)
@@ -181,34 +184,19 @@ export default function GameBoard({ puzzle }: GameBoardProps): React.ReactElemen
             game.setHintMessage("No valid moves available. Try undoing some steps!")
           }
         }}
+        hintDisabled={hintCooldown}
       />
 
-      {/* Game status and stats */}
-      <div className="text-center space-y-2 mt-6">
-        <div className="text-sm text-gray-600">
-          Path length: {game.path.length} · Time: {formatMs(timer.elapsedMs)}
-          {(() => {
-            // Simple inline validation indicators
-            const hasDuplicates = new Set(game.path.map(p => `${p.row}-${p.col}`)).size !== game.path.length
-            return (
-              <>
-                {' '}·{' '}
-                <span aria-live="polite" className={hasDuplicates ? 'text-red-600' : 'text-green-600'}>
-                  {hasDuplicates ? 'Invalid: revisit' : 'No revisit'}
-                </span>
-              </>
-            )
-          })()}
-        </div>
-
+      {/* Game status */}
+      <div className="text-center space-y-2 mt-2 sm:mt-3">
         {bestTime !== undefined && (
-          <div className="text-xs text-gray-500">
+          <div className="text-sm sm:text-base text-gray-600 font-medium">
             Best: {formatMs(bestTime)}
           </div>
         )}
 
-        {isComplete(puzzle, game.path) && (
-          <div role="status" className="text-green-600 font-semibold">
+        {isGameComplete && (
+          <div role="status" className="text-green-600 font-semibold text-base sm:text-lg">
             Puzzle complete! Time: {formatMs(timer.elapsedMs)}
           </div>
         )}
@@ -216,15 +204,15 @@ export default function GameBoard({ puzzle }: GameBoardProps): React.ReactElemen
 
       {/* Hint message */}
       {game.hintMessage && (
-        <div className="text-center text-gray-700 font-medium mt-4 max-w-md">
+        <div className="text-center text-gray-700 font-medium mt-2 sm:mt-3 max-w-md text-sm sm:text-base px-4">
           {game.hintMessage}
         </div>
       )}
 
       {/* Error message */}
       {game.errorMessage && (
-        <div className="mt-4 mx-auto max-w-md">
-          <div className="border-2 border-red-500 rounded-lg px-4 py-3 text-center text-gray-800 font-medium bg-white shadow-sm">
+        <div className="mt-2 sm:mt-3 mx-auto max-w-md px-4">
+          <div className="border-2 border-red-500 rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-center text-gray-800 font-medium bg-white shadow-sm text-sm sm:text-base">
             {game.errorMessage}
           </div>
         </div>

@@ -6,11 +6,9 @@ test.describe('Wall blocking functionality', () => {
     const grid = page.getByTestId('game-grid')
     await expect(grid).toBeVisible()
 
-    // Helper function to get path length
+    // Helper function to get path length by counting main path elements (not connections)
     async function getPathLength() {
-      const text = await page.getByText(/Path length:/).innerText()
-      const match = text.match(/Path length: (\d+)/)
-      return match ? parseInt(match[1]) : 0
+      return await page.locator('.absolute.inset-3').count()
     }
 
     // Start drawing from number 1 using keyboard
@@ -39,24 +37,27 @@ test.describe('Wall blocking functionality', () => {
     const grid = page.getByTestId('game-grid')
     await grid.focus()
 
+    // Helper function to get path length by counting main path elements (not connections)
+    async function getPathLength() {
+      return await page.locator('.absolute.inset-3').count()
+    }
+
     // Test that we can still reach number 2 by going around the wall
     // Path: (0,0) -> (0,1) -> (0,2) -> (1,2) -> should be valid
     await page.keyboard.press('ArrowRight') // (0,0) -> (0,1)
     await page.keyboard.press('ArrowRight') // (0,1) -> (0,2) - reach number 2
 
-    // Should have reached number 2
-    const pathLength = await page.getByText(/Path length:/).innerText()
-    expect(pathLength).toMatch(/Path length: 3/)
+    // Should have reached number 2 (path should have 3 segments)
+    const pathLength = await getPathLength()
+    expect(pathLength).toBe(3)
   })
 
   test('wall blocking with mouse interaction', async ({ page }) => {
     await page.goto('/play')
 
-    // Helper function to get path length
+    // Helper function to get path length by counting main path elements (not connections)
     async function getPathLength() {
-      const text = await page.getByText(/Path length:/).innerText()
-      const match = text.match(/Path length: (\d+)/)
-      return match ? parseInt(match[1]) : 0
+      return await page.locator('.absolute.inset-3').count()
     }
 
     // Start drawing with mouse at (0,0)

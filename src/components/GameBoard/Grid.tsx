@@ -31,33 +31,48 @@ function PathSegment({ isInPath, pathIndex, pathLength, isStart: _isStart, isEnd
   // Create gradient from green to blue like in the reference screenshot
   const progress = pathLength > 1 ? pathIndex / (pathLength - 1) : 0
 
-  const getPathColorClass = (progress: number) => {
-    if (progress < 0.25) return 'bg-green-400'
-    if (progress < 0.5) return 'bg-emerald-400'
-    if (progress < 0.75) return 'bg-teal-400'
-    return 'bg-blue-400'
+  const getPathStyle = (progress: number) => {
+    const green = Math.max(0, 255 - progress * 255)
+    const blue = Math.min(255, progress * 255)
+    return {
+      backgroundColor: `rgb(${Math.floor(green * 0.6)}, ${Math.floor(200 + progress * 55)}, ${Math.floor(blue * 0.8 + 150)})`
+    }
   }
 
-  const pathColorClass = getPathColorClass(progress)
+  const pathStyle = getPathStyle(progress)
 
   return (
     <>
-      {/* Main path segment - organic rounded shape */}
-      <div className={`absolute inset-0 ${pathColorClass} rounded-3xl shadow-sm`}
-           style={{ margin: '4px' }} />
+      {/* Main cell fill - clean rectangular fill */}
+      <div
+        className="absolute inset-3"
+        style={pathStyle}
+      />
 
-      {/* Connection bridges to adjacent cells - create flowing organic shapes */}
+      {/* Clean, straight pipe connections - no rounded edges on connecting sides */}
       {connections.top && (
-        <div className={`absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-4 ${pathColorClass} rounded-full`} />
+        <div
+          className="absolute top-0 left-3 right-3 h-3"
+          style={pathStyle}
+        />
       )}
       {connections.right && (
-        <div className={`absolute right-0 top-1/2 transform translate-x-1/2 -translate-y-1/2 w-4 h-8 ${pathColorClass} rounded-full`} />
+        <div
+          className="absolute right-0 top-3 bottom-3 w-3"
+          style={pathStyle}
+        />
       )}
       {connections.bottom && (
-        <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 w-8 h-4 ${pathColorClass} rounded-full`} />
+        <div
+          className="absolute bottom-0 left-3 right-3 h-3"
+          style={pathStyle}
+        />
       )}
       {connections.left && (
-        <div className={`absolute left-0 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-8 ${pathColorClass} rounded-full`} />
+        <div
+          className="absolute left-0 top-3 bottom-3 w-3"
+          style={pathStyle}
+        />
       )}
     </>
   )
@@ -88,13 +103,13 @@ export default function Grid({ puzzle, path = [], hintCell, hintDirection, onCel
   }
 
   return (
-    <div className="bg-gradient-to-br from-pink-300 via-pink-200 to-pink-100 rounded-3xl p-6 shadow-2xl">
+    <div className="bg-gradient-to-br from-pink-300 via-pink-200 to-pink-100 rounded-2xl sm:rounded-3xl p-3 sm:p-4 md:p-6 shadow-2xl">
       <div
         className="grid"
         style={{
-          gridTemplateColumns: `repeat(${cols}, 50px)`,
-          gridTemplateRows: `repeat(${rows}, 50px)`,
-          gap: '1px',
+          gridTemplateColumns: `repeat(${cols}, min(12vw, 80px))`,
+          gridTemplateRows: `repeat(${rows}, min(12vw, 80px))`,
+          gap: '2px',
           width: 'fit-content',
         }}
         aria-label={`Grid ${rows} by ${cols}`}
@@ -119,9 +134,7 @@ export default function Grid({ puzzle, path = [], hintCell, hintDirection, onCel
 
           // Cell background based on state
           let cellBgClass = 'bg-pink-100'
-          if (isHintCell) {
-            cellBgClass = 'bg-red-500'
-          } else if (isInPath) {
+          if (isInPath || isHintCell) {
             cellBgClass = 'bg-transparent'
           }
 
@@ -131,10 +144,10 @@ export default function Grid({ puzzle, path = [], hintCell, hintDirection, onCel
               className={`
                 w-full h-full relative flex items-center justify-center cursor-pointer
                 transition-all duration-200 ${cellBgClass}
-                ${hasTopWall ? 'border-t-4 border-t-black' : ''}
-                ${hasRightWall ? 'border-r-4 border-r-black' : ''}
-                ${hasBottomWall ? 'border-b-4 border-b-black' : ''}
-                ${hasLeftWall ? 'border-l-4 border-l-black' : ''}
+                ${hasTopWall ? 'border-t-8 border-t-black' : ''}
+                ${hasRightWall ? 'border-r-8 border-r-black' : ''}
+                ${hasBottomWall ? 'border-b-8 border-b-black' : ''}
+                ${hasLeftWall ? 'border-l-8 border-l-black' : ''}
               `}
               role="gridcell"
               aria-label={`r${row + 1} c${col + 1}${numbered ? ` number ${numbered.number}` : ''}`}
@@ -164,15 +177,17 @@ export default function Grid({ puzzle, path = [], hintCell, hintDirection, onCel
                 </div>
               )}
 
-              {/* Hint arrow */}
-              {isHintCell && hintDirection && (
-                <div className="absolute inset-0 flex items-center justify-center z-10">
-                  <div className="text-black text-3xl font-bold">
-                    {hintDirection === 'up' && '↑'}
-                    {hintDirection === 'down' && '↓'}
-                    {hintDirection === 'left' && '←'}
-                    {hintDirection === 'right' && '→'}
-                  </div>
+              {/* Hint cell background and arrow */}
+              {isHintCell && (
+                <div className="absolute inset-1 bg-red-500 rounded-full flex items-center justify-center z-10">
+                  {hintDirection && (
+                    <div className="text-white text-2xl font-bold">
+                      {hintDirection === 'up' && '↑'}
+                      {hintDirection === 'down' && '↓'}
+                      {hintDirection === 'left' && '←'}
+                      {hintDirection === 'right' && '→'}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
