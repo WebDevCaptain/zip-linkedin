@@ -10,12 +10,20 @@ export interface GameState {
   path: CellPosition[]
   isDrawing: boolean
   startCell?: CellPosition
+  hintCell?: CellPosition
+  hintDirection?: 'up' | 'down' | 'left' | 'right'
+  hintMessage?: string
+  errorMessage?: string
 }
 
 export function useGameState(puzzle: PuzzleData) {
   const [path, setPath] = useState<CellPosition[]>([])
   const [isDrawing, setIsDrawing] = useState(false)
   const [startCell, setStartCell] = useState<CellPosition | undefined>(undefined)
+  const [hintCell, setHintCell] = useState<CellPosition | undefined>(undefined)
+  const [hintDirection, setHintDirection] = useState<'up' | 'down' | 'left' | 'right' | undefined>(undefined)
+  const [hintMessage, setHintMessage] = useState<string | undefined>(undefined)
+  const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined)
 
   const numberedByNumber = useMemo(() => {
     const map = new Map<number, CellPosition>()
@@ -37,10 +45,18 @@ export function useGameState(puzzle: PuzzleData) {
     path,
     isDrawing,
     startCell,
+    hintCell,
+    hintDirection,
+    hintMessage,
+    errorMessage,
     numberedByNumber,
     positionToNumber,
     setPath,
     setIsDrawing,
     setStartCell,
+    setHintCell,
+    setHintDirection,
+    setHintMessage,
+    setErrorMessage,
   } as const
 }

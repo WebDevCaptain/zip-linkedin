@@ -89,4 +89,41 @@ export function findFirstInvalidIndex(
   return -1
 }
 
+export function getPathViolation(
+  puzzle: PuzzleData,
+  path: CellPosition[],
+  positionToNumber: Map<string, number>,
+): string | undefined {
+  const invalidIndex = findFirstInvalidIndex(puzzle, path, positionToNumber)
+  if (invalidIndex === -1) return undefined
+
+  const seen = new Set<string>()
+  let currentMax = 0
+
+  for (let i = 0; i <= invalidIndex; i++) {
+    const p = path[i]
+    const key = `${p.row}-${p.col}`
+
+    // Check for revisit violation
+    if (seen.has(key)) return "Oops! You can't revisit cells."
+    seen.add(key)
+
+    // Check sequential numbers violation
+    const num = positionToNumber.get(key)
+    if (num !== undefined) {
+      if (num !== currentMax + 1) return "Oops! Follow the numbers in order."
+      currentMax = num
+    }
+
+    // Check adjacency and walls violation for move i-1 -> i
+    if (i > 0) {
+      const prev = path[i - 1]
+      if (!isOrthogonalNeighbor(prev, p)) return "Oops! You can only move to adjacent cells."
+      if (hasWallBetween(puzzle, prev, p)) return "Oops! You can't cross walls."
+    }
+  }
+
+  return undefined
+}
+
 

@@ -5,7 +5,7 @@ This is a React/TypeScript implementation of LinkedIn's "Zip" puzzle game - a lo
 
 ## Tech Stack
 - **Frontend**: React 19 + TypeScript + Vite
-- **Styling**: CSS Modules (implied from component structure)
+- **Styling**: Tailwind CSS (utility-first CSS framework)
 - **Testing**: Playwright (E2E tests)
 - **Linting**: ESLint with TypeScript, React, and accessibility rules
 - **Build**: Vite with production optimization
@@ -157,4 +157,5 @@ src/
 - Game specification: `docs/game-specification.md`
 - Progress tracking: `project-status/progress.md`
 - Change log: `project-status/changelog.md`
+- UI References: `screenshots/*.png`
 - LinkedIn Zip documentation: https://www.linkedin.com/help/linkedin/answer/a7445030/
