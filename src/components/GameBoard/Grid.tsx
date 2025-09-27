@@ -25,7 +25,7 @@ interface PathSegmentProps {
   }
 }
 
-function PathSegment({ isInPath, pathIndex, pathLength, isStart, isEnd, connections }: PathSegmentProps): React.ReactElement | null {
+function PathSegment({ isInPath, pathIndex, pathLength, isStart: _isStart, isEnd: _isEnd, connections }: PathSegmentProps): React.ReactElement | null {
   if (!isInPath) return null
 
   // Create gradient from green to blue like in the reference screenshot

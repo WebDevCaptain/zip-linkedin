@@ -10,21 +10,39 @@ export function isOrthogonalNeighbor(a: CellPosition, b: CellPosition): boolean 
 export function hasWallBetween(puzzle: PuzzleData, a: CellPosition, b: CellPosition): boolean {
   const moveRow = b.row - a.row
   const moveCol = b.col - a.col
+
+  // For each movement direction, check for walls that would block the path
   if (moveRow === -1 && moveCol === 0) {
-    // moving up into b: check top wall on b
-    return puzzle.walls.some(w => w.row === b.row && w.col === b.col && w.direction === 'top')
+    // Moving up from a to b: check for horizontal walls that block vertical movement
+    // Check top wall on source cell a OR bottom wall on destination cell b
+    return puzzle.walls.some(w =>
+      (w.row === a.row && w.col === a.col && w.direction === 'top') ||
+      (w.row === b.row && w.col === b.col && w.direction === 'bottom')
+    )
   }
   if (moveRow === 1 && moveCol === 0) {
-    // moving down from a: check bottom wall on a
-    return puzzle.walls.some(w => w.row === a.row && w.col === a.col && w.direction === 'bottom')
+    // Moving down from a to b: check for horizontal walls that block vertical movement
+    // Check bottom wall on source cell a OR top wall on destination cell b
+    return puzzle.walls.some(w =>
+      (w.row === a.row && w.col === a.col && w.direction === 'bottom') ||
+      (w.row === b.row && w.col === b.col && w.direction === 'top')
+    )
   }
   if (moveCol === -1 && moveRow === 0) {
-    // moving left into b: check left wall on b
-    return puzzle.walls.some(w => w.row === b.row && w.col === b.col && w.direction === 'left')
+    // Moving left from a to b: check for vertical walls that block horizontal movement
+    // Check left wall on source cell a OR right wall on destination cell b
+    return puzzle.walls.some(w =>
+      (w.row === a.row && w.col === a.col && w.direction === 'left') ||
+      (w.row === b.row && w.col === b.col && w.direction === 'right')
+    )
   }
   if (moveCol === 1 && moveRow === 0) {
-    // moving right from a: check right wall on a
-    return puzzle.walls.some(w => w.row === a.row && w.col === a.col && w.direction === 'right')
+    // Moving right from a to b: check for vertical walls that block horizontal movement
+    // Check right wall on source cell a OR left wall on destination cell b
+    return puzzle.walls.some(w =>
+      (w.row === a.row && w.col === a.col && w.direction === 'right') ||
+      (w.row === b.row && w.col === b.col && w.direction === 'left')
+    )
   }
   return false
 }
